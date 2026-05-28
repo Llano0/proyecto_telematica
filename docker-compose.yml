@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB:       proyecto
+      POSTGRES_USER:     admin
+      POSTGRES_PASSWORD: admin123
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pgdata:/var/lib/postgresql/data
+
+  web1:
+    build: ./web_server_1
+    environment:
+      DB_HOST: db
+    depends_on:
+      - db
+
+  web2:
+    build: ./web_server_2
+    environment:
+      DB_HOST: db
+    depends_on:
+      - db
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    restart: on-failure
+    depends_on:
+      - web1
+      - web2
+
+  stats:
+    build: ./stats_app
+    environment:
+      DB_HOST:    db
+      EMAIL_USER: sllanom@eafit.edu.co   # ← cambia esto
+      EMAIL_PASS: s4muel.j4iro    # ← cambia esto
+    ports:
+      - "6001:6000"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

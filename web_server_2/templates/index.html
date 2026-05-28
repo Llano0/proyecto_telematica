@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro - Servidor 2</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 60px auto; }
+    h1 { color: #2c3e50; }
+    input, select { width: 100%; padding: 8px; margin: 8px 0; }
+    button { background: #27ae60; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+    .ok { color: green; }
+  </style>
+</head>
+<body>
+  <h1>Registro de Programas de Estudio</h1>
+  <p><em>Servidor 2 — Español</em></p>
+  {% if message %}<p class="ok">{{ message }}</p>{% endif %}
+  <form method="POST">
+    <label>Nombre completo:</label>
+    <input type="text" name="name" required>
+
+    <label>Comuna (1–10):</label>
+    <select name="comuna" required>
+      {% for i in range(1, 11) %}
+        <option value="Comuna {{ i }}">Comuna {{ i }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Carrera de interés:</label>
+    <select name="carrera" required>
+      <option value="Medicina">Medicina</option>
+      <option value="Ingeniería">Ingeniería</option>
+      <option value="Abogacía">Abogacía</option>
+      <option value="Licenciatura">Licenciatura</option>
+    </select>
+
+    <button type="submit">Registrarse</button>
+  </form>
+</body>
+</html>
